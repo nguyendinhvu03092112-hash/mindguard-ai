@@ -1670,6 +1670,11 @@ self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWi
 
     const JOKE_PHRASES = [
       'noi don thoi', 'noi gion thoi', 'noi dua thoi', 'noi choi thoi',
+      'dang noi don', 'dang noi gion', 'dang noi dua',
+      'dang don', 'dang gion', 'dang dua', 'dang choc', 'dang troll',
+      'chi don', 'chi gion', 'chi dua', 'toi don', 'toi gion', 'toi dua',
+      'em don', 'em gion', 'em dua', 'minh don', 'minh gion', 'minh dua',
+      'don ma', 'gion ma', 'dua ma', 'don choi', 'gion choi', 'dua choi',
       'noi don', 'noi gion', 'noi dua', 'don thoi', 'gion thoi', 'dua thoi',
       'choc thoi', 'troll thoi', 'dua a', 'gion a', 'don a', 'dua chut', 'gion chut',
       'just kidding', 'jk'
@@ -2094,7 +2099,7 @@ self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWi
           const butBoost = tokens[i].afterBut ? 1.15 : 1.0;
           const seenCount = phraseHits[phraseKey] || 0;
           phraseHits[phraseKey] = seenCount + 1;
-          const repScale = repeatWeights[Math.min(seenCount, repeatWeights.length - 1)];
+          const repScale = negBy ? 1.0 : repeatWeights[Math.min(seenCount, repeatWeights.length - 1)];
 
           let w = item.w * mult * butBoost * repScale;
 
