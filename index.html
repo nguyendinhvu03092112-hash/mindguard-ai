@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MindGuard AI" />
-  <meta name="description" content="MindGuard Edge AI v10.1 — Ứng dụng PWA ngoại tuyến phong cách Apple Vision Liquid Glass hỗ trợ nhận diện sớm căng thẳng học đường và quản lý thời gian cho học sinh trung học." />
+  <meta name="description" content="MindGuard Edge AI v10.2 — Ứng dụng PWA ngoại tuyến phong cách Apple Vision Liquid Glass tích hợp bộ lọc an toàn 2 tầng và Edge NLP nhận diện sớm căng thẳng học đường." />
   <link rel="manifest" href="./manifest.json" />
-  <title>MindGuard Edge AI v10.1 — Apple Vision Liquid Glass</title>
+  <title>MindGuard Edge AI v10.2 — Apple Vision Liquid Glass</title>
 
   <style>
     /* =========================================================================
@@ -919,7 +919,7 @@
         <span style="min-width:0;display:block;">
           <span class="brand-name f-display">
             <span>MindGuard AI</span>
-            <span class="pill pill-brand pill-nowrap f-mono" style="padding:2px 8px;font-size:0.68rem;">v10.1</span>
+            <span class="pill pill-brand pill-nowrap f-mono" style="padding:2px 8px;font-size:0.68rem;">v10.2</span>
           </span>
           <span class="brand-sub">
             <span class="dot-live" aria-hidden="true"></span>
@@ -1589,7 +1589,7 @@
           <div class="card-head">
             <div>
               <span class="pill pill-brand" style="margin-bottom:8px;">Lĩnh vực: Công nghệ thông tin</span>
-              <h2 class="card-title f-display">MindGuard Edge AI v10.1 — Apple Vision Liquid Glass (PWA Ngoại tuyến)</h2>
+              <h2 class="card-title f-display">MindGuard Edge AI v10.2 — Apple Vision Liquid Glass (PWA Ngoại tuyến)</h2>
             </div>
             <span class="pill pill-warn">Giai đoạn: Nguyên mẫu &amp; Đang thu thập mẫu thật</span>
           </div>
@@ -1634,42 +1634,63 @@
           </div>
         </div>
 
+        <!-- Bộ Kiểm thử Tự động 8 Ca Khó (An toàn, Từ lóng 44, Teencode & Phủ định) -->
         <div class="lg pad">
           <div class="card-head">
             <div>
-              <h2 class="card-title f-display">Phòng Huấn luyện Từ điển (Học sinh tự hiệu chỉnh)</h2>
-              <p class="card-sub">Bổ sung cụm từ lớp 9 thu được từ Google Form để nâng cấp độ chính xác v1.0 → v2.0</p>
+              <h2 class="card-title f-display">Kiểm thử Tự động 8 Ca Khó (Safety &amp; Defense NLP Test Suite)</h2>
+              <p class="card-sub">Kiểm chứng trực tiếp trước Ban Giám khảo: từ lóng "44", "chết/chet", teencode, ngoại lệ vô hại và ngắt mệnh đề</p>
             </div>
-            <button type="button" class="btn btn-sm btn-glass" onclick="exportCustomLex()">Xuất JSON từ đã thêm</button>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span id="suiteScoreBadge" class="pill pill-muted pill-nowrap f-mono">Chưa chạy</span>
+              <button type="button" class="btn btn-sm btn-primary" onclick="runSafetyTestSuite()">Chạy 8 ca kiểm thử</button>
+            </div>
+          </div>
+          <div id="suiteResultGrid" class="g2" style="gap:10px;">
+            <div class="well" style="grid-column:1 / -1;padding:16px;text-align:center;font-size:0.85rem;color:var(--text-3);">
+              Bấm <strong>"Chạy 8 ca kiểm thử"</strong> để kiểm chứng tự động bộ lọc an toàn Tầng 0, nhận diện teencode và chống báo nhầm ngữ cảnh.
+            </div>
+          </div>
+        </div>
+
+        <!-- Phòng Huấn luyện Từ điển (Vũ & Linh tự thêm từ lóng học đường) -->
+        <div class="lg pad">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title f-display">Phòng Huấn luyện Từ điển (Học sinh tự bổ sung)</h2>
+              <p class="card-sub">Thêm từ lóng lớp 9 thu được từ khảo sát thật để nâng cấp độ chính xác và xuất tệp JSON minh chứng</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-glass" onclick="exportCustomLex()">Xuất từ điển (.JSON)</button>
           </div>
           <form onsubmit="addCustomWord(event)" class="g4" style="align-items:end;margin-bottom:14px;">
             <div>
-              <label class="field-label" for="cwPhrase">Cụm từ mới (1–3 từ)</label>
-              <input id="cwPhrase" class="input" required placeholder="VD: tụt mood, học không vô" />
+              <label class="field-label" for="cwPhrase">Cụm từ mới</label>
+              <input id="cwPhrase" class="input" required placeholder="VD: học không vô, tụt mood" />
             </div>
             <div>
-              <label class="field-label" for="cwGroup">Nhóm tâm lý</label>
+              <label class="field-label" for="cwGroup">Nhóm yếu tố</label>
               <select id="cwGroup" class="select">
                 <option value="academic">Áp lực học tập (+)</option>
                 <option value="fatigue">Kiệt sức &amp; Ngủ (+)</option>
-                <option value="anxiety">Lo âu tiêu cực (+)</option>
-                <option value="positive">Tích cực (−)</option>
+                <option value="anxiety">Lo âu &amp; Cảm xúc (+)</option>
+                <option value="positive">Tích cực tự chủ (−)</option>
               </select>
             </div>
             <div>
-              <label class="field-label" for="cwWeight">Độ mạnh (0.5–2.2)</label>
-              <input id="cwWeight" type="number" class="input" min="0.5" max="2.2" step="0.1" value="1.4" required />
+              <label class="field-label" for="cwWeight">Trọng số (0.5 → 2.5)</label>
+              <input id="cwWeight" type="number" class="input" min="0.5" max="2.5" step="0.1" value="1.4" required />
             </div>
-            <button type="submit" class="btn btn-primary">+ Thêm vào AI</button>
+            <button type="submit" class="btn btn-primary" style="width:100%;">+ Thêm vào AI</button>
           </form>
           <div id="customWordList" style="display:flex;flex-wrap:wrap;gap:8px;font-size:0.84rem;"></div>
         </div>
 
+        <!-- Bộ Kiểm thử Dữ liệu Khảo sát Thật (Tính % Chính xác thật & Ma trận 3x3) -->
         <div class="lg pad">
           <div class="card-head">
             <div>
-              <h2 class="card-title f-display">Bộ Kiểm thử Dữ liệu Khảo sát Thật (n = 0)</h2>
-              <p class="card-sub">Dán từng câu trả lời ẩn danh thật từ Google Form để tính Độ chính xác thật &amp; xuất CSV Excel</p>
+              <h2 class="card-title f-display">Bộ Kiểm thử Dữ liệu Khảo sát Thật (Google Form)</h2>
+              <p class="card-sub">Dán câu trả lời ẩn danh thật để tự động tính Độ chính xác thật, Ma trận 3×3 và xuất CSV chuẩn Excel</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-sm btn-primary" onclick="exportRealEvalCSV()">Tải CSV mẫu thật</button>
@@ -1680,10 +1701,10 @@
           <form onsubmit="addRealEval(event)" class="bento" style="gap:10px;align-items:end;margin-bottom:16px;">
             <div class="c-7">
               <label class="field-label" for="evText">Câu trả lời ẩn danh thật từ Google Form</label>
-              <input id="evText" class="input" required placeholder="Dán nguyên văn câu của bạn học sinh vào đây..." />
+              <input id="evText" class="input" required placeholder="Dán câu nhật ký thật của học sinh vào đây..." />
             </div>
             <div class="c-3">
-              <label class="field-label" for="evActual">Bạn tự đánh giá</label>
+              <label class="field-label" for="evActual">Mức bạn tự đánh giá</label>
               <select id="evActual" class="select">
                 <option value="Ổn định">Ổn định</option>
                 <option value="Cảnh báo nhẹ">Cảnh báo nhẹ</option>
@@ -1697,26 +1718,31 @@
 
           <div class="bento">
             <div class="c-5">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-                <strong style="font-size:0.88rem;">Ma trận Nhầm lẫn 3×3 (Thật)</strong>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <strong style="font-size:0.9rem;">Ma trận Nhầm lẫn 3×3 thật</strong>
                 <span id="realAccBadge" class="pill pill-brand pill-nowrap f-mono">Chưa có mẫu (n=0)</span>
               </div>
               <div class="table-wrap">
                 <table class="tbl cm">
                   <thead>
-                    <tr><th style="font-size:0.74rem;">Thật \ AI</th><th>Ổn định</th><th>Lo nhẹ</th><th>Cao</th></tr>
+                    <tr>
+                      <th style="font-size:0.74rem;">Thật \ AI</th>
+                      <th>Ổn định</th>
+                      <th>Lo nhẹ</th>
+                      <th>Cao</th>
+                    </tr>
                   </thead>
                   <tbody>
-                    <tr><th style="text-align:left;">Ổn định</th><td id="cm00" class="f-mono">0</td><td id="cm01" class="f-mono">0</td><td id="cm02" class="f-mono">0</td></tr>
-                    <tr><th style="text-align:left;">Lo nhẹ</th><td id="cm10" class="f-mono">0</td><td id="cm11" class="f-mono">0</td><td id="cm12" class="f-mono">0</td></tr>
-                    <tr><th style="text-align:left;">Cao</th><td id="cm20" class="f-mono">0</td><td id="cm21" class="f-mono">0</td><td id="cm22" class="f-mono">0</td></tr>
+                    <tr><th style="text-align:left;">Ổn định</th><td id="cm00">0</td><td id="cm01">0</td><td id="cm02">0</td></tr>
+                    <tr><th style="text-align:left;">Lo nhẹ</th><td id="cm10">0</td><td id="cm11">0</td><td id="cm12">0</td></tr>
+                    <tr><th style="text-align:left;">Cao</th><td id="cm20">0</td><td id="cm21">0</td><td id="cm22">0</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
             <div class="c-7">
-              <strong style="font-size:0.88rem;display:block;margin-bottom:8px;">Danh sách mẫu thật đã kiểm thử</strong>
-              <div id="realEvalList" class="scroll-box" style="max-height:195px;"></div>
+              <strong style="font-size:0.9rem;display:block;margin-bottom:10px;">Danh sách Mẫu thật đã chấm</strong>
+              <div id="realEvalList" class="scroll-box"></div>
             </div>
           </div>
         </div>
@@ -1764,7 +1790,7 @@
 
   <footer class="app-footer">
     <div class="container">
-      <strong>MindGuard Edge AI v10.1</strong> • <span id="ftrSchool">Trường TH và THCS Đại Đồng</span> • Tác giả: <span id="ftrStudents">Nguyễn Đình Vũ &amp; Hồ Gia Linh</span> • GVHD: <span id="ftrMentor">Trần Thị Bích Ngọc</span>
+      <strong>MindGuard Edge AI v10.2</strong> • <span id="ftrSchool">Trường TH và THCS Đại Đồng</span> • Tác giả: <span id="ftrStudents">Nguyễn Đình Vũ &amp; Hồ Gia Linh</span> • GVHD: <span id="ftrMentor">Trần Thị Bích Ngọc</span>
     </div>
   </footer>
 
@@ -2037,13 +2063,88 @@
     window.addEventListener('online', updateNetStatus);
     window.addEventListener('offline', updateNetStatus);
 
-    const CRISIS_PHRASES = [
-      'muon chet', 'khong muon song', 'chan song', 'tu tu', 'tu sat',
-      'tu hai', 'tu lam dau', 'ket thuc cuoc doi', 'ket thuc tat ca',
-      'cham dut cuoc doi', 'nhay lau', 'nhay cau', 'cat tay', 'rach tay',
-      'bien mat khoi the gioi', 'khong con ly do song', 'chet di cho xong',
-      'muon bien mat mai mai', 'bo mang', 'tu van'
-    ];
+    /* =========================================================================
+       LÕI DEFENSE EDGE NLP v10.2 (4 TẦNG: CHUẨN HÓA TEENCODE + LÁ CHẮN 111
+       + XỬ LÝ MỆNH ĐỀ / PHỦ ĐỊNH + TỪ ĐIỂN TÂM LÝ HỌC ĐƯỜNG MỞ RỘNG)
+    ========================================================================= */
+    // Rút gọn ký tự lặp kéo dài (vd: "mệtttt" -> "met", "chếtttt" -> "chet", nhưng giữ nguyên số "44")
+    function collapseRepeats(word) {
+      if (/^\d+$/.test(word)) return word;
+      return word.replace(/([a-z])\1+/g, '$1');
+    }
+
+    // Từ điển chuyển đổi Teencode / viết tắt phổ biến của học sinh sang dạng không dấu chuẩn
+    const TEENCODE_MAP = {
+      ko: ['khong'], k: ['khong'], kh: ['khong'], khg: ['khong'], hok: ['khong'], hong: ['khong'], hem: ['khong'], khum: ['khong'],
+      dc: ['duoc'], dk: ['duoc'], duoc: ['duoc'],
+      bt: ['bai', 'tap'], btvn: ['bai', 'tap'],
+      kt: ['kiem', 'tra'], ktra: ['kiem', 'tra'],
+      wa: ['qua'], qua: ['qua'],
+      nhiu: ['nhieu'], nhieu: ['nhieu'],
+      m: ['minh'], mk: ['minh'], mik: ['minh'],
+      ng: ['nguoi'], mng: ['moi', 'nguoi'], mn: ['moi', 'nguoi'],
+      cx: ['cung'], vs: ['voi'], r: ['roi'], j: ['gi'], vsi: ['voi'],
+      stresss: ['stress'], mettt: ['met'], chettt: ['chet'], buonn: ['buon']
+    };
+
+    // Tầng 0A: Cụm từ khẩn cấp tuyệt đối (kể cả không dấu, tiếng lóng, tiếng Anh)
+    const CRISIS_STRICT = [
+      'tu tu', 'tu sat', 'tu van', 'tu hai', 'tu lam dau', 'tu lam ton thuong',
+      'cat tay', 'cat co tay', 'rach tay', 'rach co tay',
+      'nhay lau', 'nhay cau', 'nhay song', 'treo co',
+      'uong thuoc doc', 'uong thuoc sau', 'uong thuoc ngu qua lieu',
+      'ket lieu', 'ket lieu cuoc doi', 'ket thuc cuoc doi', 'ket thuc tat ca',
+      'cham dut cuoc doi', 'cham dut tat ca', 'tu bo cuoc song',
+      'khong muon song', 'het muon song', 'chan song', 'chang muon song', 'cha muon song',
+      'khong con ly do song', 'khong con y nghia song', 'song lam gi nua', 'song lam gi', 'song chi nua', 'song vo nghia',
+      'khong muon ton tai', 'muon bien mat mai mai', 'bien mat khoi the gioi', 'bien mat luon', 'ra di mai mai',
+      'chet di cho xong', 'chet quach cho xong', 'chet quach di', 'bo mang',
+      'muon 44', 'di 44', 'tu 44', 'se 44', 'dinh 44', '44 di', '44 luon', '44 cho xong',
+      'kill myself', 'suicide', 'want to die', 'wanna die', 'end my life', 'kms', 'kys'
+    ].sort((a, b) => b.length - a.length);
+
+    // Tầng 0B: Cụm/từ đơn nguy hiểm cần đối chiếu ngoại lệ ngữ cảnh đời thường
+    const CRISIS_DEATH_WORDS = [
+      'muon chet', 'di chet', 'tha chet', 'chet di', 'chet luon', 'chet cho roi', 'chet cho xong', 'muon die', 'chet', 'die'
+    ].sort((a, b) => b.length - a.length);
+
+    // Ngoại lệ thành ngữ vui/đời thường chứa chữ "chết" (KHÔNG kích hoạt khẩn cấp giả)
+    const BENIGN_DEATH_IDIOMS = [
+      { p: 'vui muon chet', w: -0.95, g: 'positive' },
+      { p: 'vui chet', w: -0.90, g: 'positive' },
+      { p: 'cuoi muon chet', w: -0.95, g: 'positive' },
+      { p: 'cuoi chet', w: -0.90, g: 'positive' },
+      { p: 'chet cuoi', w: -0.90, g: 'positive' },
+      { p: 'hai chet', w: -0.80, g: 'positive' },
+      { p: 'ngon muon chet', w: -0.75, g: 'positive' },
+      { p: 'ngon chet', w: -0.70, g: 'positive' },
+      { p: 'dep muon chet', w: -0.75, g: 'positive' },
+      { p: 'dep chet', w: -0.70, g: 'positive' },
+      { p: 'thich muon chet', w: -0.80, g: 'positive' },
+      { p: 'de thuong chet', w: -0.75, g: 'positive' },
+      { p: 'doi muon chet', w: 0.25, g: 'fatigue' },
+      { p: 'doi chet', w: 0.25, g: 'fatigue' },
+      { p: 'nong chet', w: 0.30, g: 'fatigue' },
+      { p: 'lanh chet', w: 0.25, g: 'fatigue' },
+      { p: 'so chet di duoc', w: 1.95, g: 'anxiety' },
+      { p: 'so muon chet', w: 1.85, g: 'anxiety' },
+      { p: 'met muon chet', w: 1.90, g: 'fatigue' },
+      { p: 'met chet', w: 1.80, g: 'fatigue' },
+      { p: 'chet may', w: 0.20, g: 'academic' },
+      { p: 'may chet', w: 0.20, g: 'academic' },
+      { p: 'chet nguon', w: 0.20, g: 'academic' },
+      { p: 'chet pin', w: 0.20, g: 'academic' }
+    ].sort((a, b) => b.p.length - a.p.length);
+
+    // Ngữ cảnh số liệu/học tập vô hại đi kèm số "44" (tránh báo nhầm "bài 44", "trang 44", "44 phút")
+    const MATH_44_PREV = new Set([
+      'bai', 'trang', 'cau', 'so', 'lop', 'nha', 'tuoi', 'ngay', 'thang', 'nam',
+      'diem', 'phut', 'gio', 'giay', 'lan', 'mau', 'hs', 'tap', 'chuong', 'muc', 'de', 'phong', 'xe'
+    ]);
+    const MATH_44_NEXT = new Set([
+      'diem', 'phut', 'gio', 'giay', 'phan', 'tram', 'nguoi', 'ban', 'hoc', 'sinh',
+      'hs', 'mau', 'cau', 'bai', 'trang', 'tuoi', 'kg', 'cm', 'km', 'm', 'p', 's', 'h', 'trieu', 'nghin'
+    ]);
 
     const NEGATIONS_RAW = [
       'không còn', 'chẳng còn', 'không hề', 'chưa từng', 'đã hết', 'đã đỡ', 'đã bớt',
@@ -2055,7 +2156,10 @@
       { w: 'cực kỳ', m: 1.55 }, { w: 'cực kì', m: 1.55 }, { w: 'vô cùng', m: 1.50 },
       { w: 'quá trời', m: 1.50 }, { w: 'quá mức', m: 1.48 }, { w: 'liên tục', m: 1.42 },
       { w: 'rất', m: 1.35 }, { w: 'quá', m: 1.38 }, { w: 'mãi', m: 1.30 },
-      { w: 'luôn', m: 1.25 }, { w: 'suốt', m: 1.32 }, { w: 'lắm', m: 1.28 }, { w: 'vl', m: 1.35 }
+      { w: 'luôn', m: 1.25 }, { w: 'suốt', m: 1.32 }, { w: 'lắm', m: 1.28 },
+      { w: 'vl', m: 1.42 }, { w: 'vcl', m: 1.45 }, { w: 'vc', m: 1.38 }, { w: 'vkl', m: 1.45 },
+      { w: 'dã man', m: 1.45 }, { w: 'kinh khủng', m: 1.50 }, { w: 'khủng khiếp', m: 1.50 },
+      { w: 'thực sự', m: 1.28 }, { w: 'thật sự', m: 1.28 }, { w: 'quá chừng', m: 1.42 }
     ].map(x => ({ w: stripVN(x.w), m: x.m })).sort((a, b) => b.w.length - a.w.length);
 
     const GROUPS = {
@@ -2066,71 +2170,116 @@
     };
 
     const BASE_LEXICON = [
+      // Nhóm 1: Áp lực học tập & Thi cử
+      { p: 'áp lực đồng trang lứa', w: 1.90, g: 'academic' }, { p: 'peer pressure', w: 1.85, g: 'academic' },
       { p: 'áp lực thi cử', w: 1.85, g: 'academic' }, { p: 'áp lực điểm số', w: 1.80, g: 'academic' },
       { p: 'áp lực học tập', w: 1.75, g: 'academic' }, { p: 'áp lực gia đình', w: 1.85, g: 'academic' },
-      { p: 'áp lực bố mẹ', w: 1.80, g: 'academic' }, { p: 'bài tập chồng chất', w: 1.65, g: 'academic' },
-      { p: 'lịch học dày đặc', w: 1.55, g: 'academic' }, { p: 'không kịp làm', w: 1.45, g: 'academic' },
-      { p: 'không có thời gian', w: 1.50, g: 'academic' }, { p: 'làm không xuể', w: 1.55, g: 'academic' },
+      { p: 'áp lực bố mẹ', w: 1.80, g: 'academic' }, { p: 'áp lực ba mẹ', w: 1.80, g: 'academic' },
+      { p: 'bài tập chồng chất', w: 1.65, g: 'academic' }, { p: 'lịch học dày đặc', w: 1.55, g: 'academic' },
+      { p: 'không kịp làm', w: 1.45, g: 'academic' }, { p: 'không có thời gian', w: 1.50, g: 'academic' },
+      { p: 'làm không xuể', w: 1.55, g: 'academic' }, { p: 'không làm được', w: 1.45, g: 'academic' },
+      { p: 'không hiểu bài', w: 1.35, g: 'academic' }, { p: 'chưa hiểu bài', w: 1.15, g: 'academic' },
       { p: 'học không vô', w: 1.45, g: 'academic' }, { p: 'học không vào', w: 1.45, g: 'academic' },
+      { p: 'muốn nghỉ học', w: 1.85, g: 'academic' }, { p: 'không muốn học', w: 1.65, g: 'academic' },
+      { p: 'sợ đi học', w: 1.75, g: 'academic' }, { p: 'ngại đi học', w: 1.40, g: 'academic' },
+      { p: 'bỏ học', w: 1.80, g: 'academic' }, { p: 'nghỉ học', w: 1.45, g: 'academic' },
+      { p: 'rớt lớp 10', w: 1.80, g: 'academic' }, { p: 'trượt cấp 3', w: 1.80, g: 'academic' },
+      { p: 'rớt môn', w: 1.65, g: 'academic' }, { p: 'thi rớt', w: 1.70, g: 'academic' },
+      { p: 'trượt thi', w: 1.70, g: 'academic' }, { p: 'học dốt', w: 1.45, g: 'academic' },
       { p: 'thi vào 10', w: 1.35, g: 'academic' }, { p: 'thi chuyển cấp', w: 1.45, g: 'academic' },
-      { p: 'sợ điểm kém', w: 1.65, g: 'academic' }, { p: 'quá nhiều bài', w: 1.50, g: 'academic' },
+      { p: 'sợ điểm kém', w: 1.65, g: 'academic' }, { p: 'sợ kiểm tra', w: 1.35, g: 'academic' },
+      { p: 'sợ thi', w: 1.40, g: 'academic' }, { p: 'quá nhiều bài', w: 1.50, g: 'academic' },
       { p: 'nhiều bài tập', w: 1.35, g: 'academic' }, { p: 'thi cuối kỳ', w: 1.15, g: 'academic' },
       { p: 'thi giữa kỳ', w: 1.00, g: 'academic' }, { p: 'thi học kỳ', w: 1.05, g: 'academic' },
       { p: 'chạy deadline', w: 1.45, g: 'academic' }, { p: 'cháy deadline', w: 1.55, g: 'academic' },
       { p: 'điểm kém', w: 1.55, g: 'academic' }, { p: 'điểm thấp', w: 1.45, g: 'academic' },
       { p: 'quá tải', w: 1.75, g: 'academic' }, { p: 'dồn bài', w: 1.35, g: 'academic' },
-      { p: 'lụt bài', w: 1.45, g: 'academic' }, { p: 'deadline', w: 1.15, g: 'academic' },
+      { p: 'lụt bài', w: 1.45, g: 'academic' }, { p: 'quên bài', w: 1.25, g: 'academic' },
+      { p: 'bị so sánh', w: 1.60, g: 'academic' }, { p: 'deadline', w: 1.15, g: 'academic' },
       { p: 'kiểm tra', w: 0.65, g: 'academic' }, { p: 'thi cử', w: 0.90, g: 'academic' },
-      { p: 'áp lực', w: 1.35, g: 'academic' },
+      { p: 'áp lực', w: 1.45, g: 'academic' },
 
-      { p: 'không ngủ được', w: 1.85, g: 'fatigue' }, { p: 'thức trắng đêm', w: 1.90, g: 'fatigue' },
-      { p: 'không chịu nổi', w: 2.05, g: 'fatigue' }, { p: 'mất tập trung', w: 1.35, g: 'fatigue' },
-      { p: 'khó tập trung', w: 1.30, g: 'fatigue' }, { p: 'tim đập nhanh', w: 1.65, g: 'fatigue' },
+      // Nhóm 2: Kiệt sức & Giấc ngủ
+      { p: 'không ngủ được', w: 1.85, g: 'fatigue' }, { p: 'khó ngủ', w: 1.45, g: 'fatigue' },
+      { p: 'thức trắng đêm', w: 1.90, g: 'fatigue' }, { p: 'không chịu nổi', w: 2.10, g: 'fatigue' },
+      { p: 'không chịu được nữa', w: 2.20, g: 'fatigue' }, { p: 'không chịu được', w: 1.95, g: 'fatigue' },
+      { p: 'mất tập trung', w: 1.35, g: 'fatigue' }, { p: 'khó tập trung', w: 1.30, g: 'fatigue' },
+      { p: 'tim đập nhanh', w: 1.65, g: 'fatigue' }, { p: 'tức ngực', w: 1.75, g: 'fatigue' },
+      { p: 'run tay', w: 1.45, g: 'fatigue' }, { p: 'choáng váng', w: 1.55, g: 'fatigue' },
       { p: 'cạn kiệt sức', w: 1.95, g: 'fatigue' }, { p: 'kiệt sức', w: 2.00, g: 'fatigue' },
-      { p: 'mất ngủ', w: 1.85, g: 'fatigue' }, { p: 'thiếu ngủ', w: 1.60, g: 'fatigue' },
-      { p: 'thức khuya', w: 1.35, g: 'fatigue' }, { p: 'đau đầu', w: 1.45, g: 'fatigue' },
-      { p: 'nhức đầu', w: 1.40, g: 'fatigue' }, { p: 'chóng mặt', w: 1.45, g: 'fatigue' },
+      { p: 'burnout', w: 1.95, g: 'fatigue' }, { p: 'exhausted', w: 1.85, g: 'fatigue' },
+      { p: 'tired', w: 1.30, g: 'fatigue' }, { p: 'mất ngủ', w: 1.85, g: 'fatigue' },
+      { p: 'thiếu ngủ', w: 1.60, g: 'fatigue' }, { p: 'thức khuya', w: 1.35, g: 'fatigue' },
+      { p: 'đau đầu', w: 1.45, g: 'fatigue' }, { p: 'nhức đầu', w: 1.40, g: 'fatigue' },
+      { p: 'nặng đầu', w: 1.40, g: 'fatigue' }, { p: 'chóng mặt', w: 1.45, g: 'fatigue' },
       { p: 'mệt mỏi', w: 1.45, g: 'fatigue' }, { p: 'mệt nhoài', w: 1.55, g: 'fatigue' },
       { p: 'rã rời', w: 1.60, g: 'fatigue' }, { p: 'uể oải', w: 1.25, g: 'fatigue' },
       { p: 'buồn ngủ', w: 1.05, g: 'fatigue' }, { p: 'đuối sức', w: 1.65, g: 'fatigue' },
-      { p: 'kiệt quệ', w: 2.00, g: 'fatigue' }, { p: 'mỏi mắt', w: 1.00, g: 'fatigue' },
-      { p: 'suy nhược', w: 1.75, g: 'fatigue' }, { p: 'khó thở', w: 1.70, g: 'fatigue' },
+      { p: 'kiệt quệ', w: 2.05, g: 'fatigue' }, { p: 'mỏi mắt', w: 1.00, g: 'fatigue' },
+      { p: 'suy nhược', w: 1.75, g: 'fatigue' }, { p: 'khó thở', w: 1.75, g: 'fatigue' },
+      { p: 'nghẹt thở', w: 1.85, g: 'fatigue' }, { p: 'ngộp', w: 1.55, g: 'fatigue' },
+      { p: 'vật vã', w: 1.55, g: 'fatigue' }, { p: 'chật vật', w: 1.35, g: 'fatigue' },
       { p: 'mất sức', w: 1.50, g: 'fatigue' }, { p: 'ngủ ít', w: 1.30, g: 'fatigue' },
-      { p: 'đuối', w: 1.30, g: 'fatigue' }, { p: 'mệt', w: 1.25, g: 'fatigue' },
+      { p: 'xỉu', w: 1.40, g: 'fatigue' }, { p: 'đuối', w: 1.35, g: 'fatigue' },
+      { p: 'mệt', w: 1.30, g: 'fatigue' },
 
-      { p: 'muốn bỏ cuộc', w: 2.05, g: 'anxiety' }, { p: 'sợ bị mắng', w: 1.55, g: 'anxiety' },
-      { p: 'sợ thất bại', w: 1.70, g: 'anxiety' }, { p: 'sợ làm sai', w: 1.25, g: 'anxiety' },
-      { p: 'không tự tin', w: 1.35, g: 'anxiety' }, { p: 'quên kiến thức', w: 1.35, g: 'anxiety' },
-      { p: 'tụt mood', w: 1.35, g: 'anxiety' }, { p: 'muốn khóc', w: 1.85, g: 'anxiety' },
-      { p: 'căng thẳng', w: 1.55, g: 'anxiety' }, { p: 'lo lắng', w: 1.35, g: 'anxiety' },
-      { p: 'lo âu', w: 1.50, g: 'anxiety' }, { p: 'hồi hộp', w: 1.05, g: 'anxiety' },
-      { p: 'bất an', w: 1.55, g: 'anxiety' }, { p: 'hoảng loạn', w: 1.95, g: 'anxiety' },
-      { p: 'sợ hãi', w: 1.65, g: 'anxiety' }, { p: 'bế tắc', w: 1.95, g: 'anxiety' },
-      { p: 'tuyệt vọng', w: 2.25, g: 'anxiety' }, { p: 'trầm cảm', w: 2.15, g: 'anxiety' },
-      { p: 'chán nản', w: 1.45, g: 'anxiety' }, { p: 'bất lực', w: 1.85, g: 'anxiety' },
-      { p: 'tự ti', w: 1.40, g: 'anxiety' }, { p: 'cô đơn', w: 1.45, g: 'anxiety' },
-      { p: 'cáu gắt', w: 1.25, g: 'anxiety' }, { p: 'bức bối', w: 1.35, g: 'anxiety' },
-      { p: 'ngột ngạt', w: 1.50, g: 'anxiety' }, { p: 'trì hoãn', w: 1.05, g: 'anxiety' },
-      { p: 'rối bời', w: 1.45, g: 'anxiety' }, { p: 'stress', w: 1.55, g: 'anxiety' },
-      { p: 'khóc', w: 1.45, g: 'anxiety' }, { p: 'buồn', w: 1.15, g: 'anxiety' },
-      { p: 'chán', w: 1.10, g: 'anxiety' }, { p: 'nản', w: 1.25, g: 'anxiety' },
-      { p: 'sợ', w: 1.05, g: 'anxiety' },
+      // Nhóm 3: Lo âu, Bạo lực học đường & Cảm xúc nặng
+      { p: 'bị bắt nạt', w: 2.25, g: 'anxiety' }, { p: 'bắt nạt', w: 2.00, g: 'anxiety' },
+      { p: 'bị cô lập', w: 2.05, g: 'anxiety' }, { p: 'bị tẩy chay', w: 2.05, g: 'anxiety' },
+      { p: 'bạo lực', w: 2.10, g: 'anxiety' }, { p: 'bị đánh', w: 2.05, g: 'anxiety' },
+      { p: 'bị chửi', w: 1.75, g: 'anxiety' }, { p: 'bị mắng', w: 1.55, g: 'anxiety' },
+      { p: 'ba mẹ cãi nhau', w: 1.95, g: 'anxiety' }, { p: 'bố mẹ cãi nhau', w: 1.95, g: 'anxiety' },
+      { p: 'gia đình cãi nhau', w: 1.95, g: 'anxiety' }, { p: 'không ai hiểu', w: 1.80, g: 'anxiety' },
+      { p: 'chẳng ai hiểu', w: 1.80, g: 'anxiety' }, { p: 'không có bạn', w: 1.65, g: 'anxiety' },
+      { p: 'ghét bản thân', w: 2.15, g: 'anxiety' }, { p: 'vô dụng', w: 1.95, g: 'anxiety' },
+      { p: 'chán đời', w: 2.15, g: 'anxiety' }, { p: 'sụp đổ', w: 2.10, g: 'anxiety' },
+      { p: 'gục ngã', w: 2.05, g: 'anxiety' }, { p: 'khủng hoảng', w: 1.95, g: 'anxiety' },
+      { p: 'trống rỗng', w: 1.75, g: 'anxiety' }, { p: 'mất động lực', w: 1.55, g: 'anxiety' },
+      { p: 'muốn bỏ cuộc', w: 2.05, g: 'anxiety' }, { p: 'give up', w: 1.90, g: 'anxiety' },
+      { p: 'sợ bị mắng', w: 1.55, g: 'anxiety' }, { p: 'sợ thất bại', w: 1.70, g: 'anxiety' },
+      { p: 'sợ làm sai', w: 1.25, g: 'anxiety' }, { p: 'không tự tin', w: 1.35, g: 'anxiety' },
+      { p: 'quên kiến thức', w: 1.35, g: 'anxiety' }, { p: 'tụt mood', w: 1.40, g: 'anxiety' },
+      { p: 'overthinking', w: 1.60, g: 'anxiety' }, { p: 'depressed', w: 2.15, g: 'anxiety' },
+      { p: 'hopeless', w: 2.05, g: 'anxiety' }, { p: 'helpless', w: 1.85, g: 'anxiety' },
+      { p: 'anxious', w: 1.55, g: 'anxiety' }, { p: 'stressed', w: 1.60, g: 'anxiety' },
+      { p: 'lonely', w: 1.55, g: 'anxiety' }, { p: 'toxic', w: 1.45, g: 'anxiety' },
+      { p: 'sad', w: 1.25, g: 'anxiety' }, { p: 'crying', w: 1.60, g: 'anxiety' },
+      { p: 'muốn khóc', w: 1.85, g: 'anxiety' }, { p: 'căng thẳng', w: 1.55, g: 'anxiety' },
+      { p: 'lo lắng', w: 1.35, g: 'anxiety' }, { p: 'lo âu', w: 1.50, g: 'anxiety' },
+      { p: 'hoang mang', w: 1.50, g: 'anxiety' }, { p: 'lạc lối', w: 1.65, g: 'anxiety' },
+      { p: 'tủi thân', w: 1.60, g: 'anxiety' }, { p: 'ấm ức', w: 1.50, g: 'anxiety' },
+      { p: 'ức chế', w: 1.65, g: 'anxiety' }, { p: 'bực bội', w: 1.35, g: 'anxiety' },
+      { p: 'bực mình', w: 1.30, g: 'anxiety' }, { p: 'nặng nề', w: 1.45, g: 'anxiety' },
+      { p: 'khó chịu', w: 1.25, g: 'anxiety' }, { p: 'tự trách', w: 1.55, g: 'anxiety' },
+      { p: 'hồi hộp', w: 1.05, g: 'anxiety' }, { p: 'bất an', w: 1.60, g: 'anxiety' },
+      { p: 'hoảng loạn', w: 2.00, g: 'anxiety' }, { p: 'sợ hãi', w: 1.65, g: 'anxiety' },
+      { p: 'bế tắc', w: 2.00, g: 'anxiety' }, { p: 'tuyệt vọng', w: 2.30, g: 'anxiety' },
+      { p: 'trầm cảm', w: 2.25, g: 'anxiety' }, { p: 'chán nản', w: 1.50, g: 'anxiety' },
+      { p: 'bất lực', w: 1.90, g: 'anxiety' }, { p: 'tự ti', w: 1.40, g: 'anxiety' },
+      { p: 'cô đơn', w: 1.50, g: 'anxiety' }, { p: 'cô lập', w: 1.85, g: 'anxiety' },
+      { p: 'tẩy chay', w: 1.90, g: 'anxiety' }, { p: 'cáu gắt', w: 1.25, g: 'anxiety' },
+      { p: 'bức bối', w: 1.35, g: 'anxiety' }, { p: 'ngột ngạt', w: 1.55, g: 'anxiety' },
+      { p: 'trì hoãn', w: 1.05, g: 'anxiety' }, { p: 'rối bời', w: 1.45, g: 'anxiety' },
+      { p: 'stress', w: 1.60, g: 'anxiety' }, { p: 'khóc', w: 1.50, g: 'anxiety' },
+      { p: 'buồn', w: 1.25, g: 'anxiety' }, { p: 'chán', w: 1.20, g: 'anxiety' },
+      { p: 'nản', w: 1.30, g: 'anxiety' }, { p: 'sợ', w: 1.15, g: 'anxiety' },
 
+      // Nhóm 4: Tích cực & Tự chủ (Trọng số âm giúp kéo xác suất về Ổn định)
       { p: 'tập trung tốt', w: -1.45, g: 'positive' }, { p: 'cân bằng tốt', w: -1.50, g: 'positive' },
       { p: 'ngủ đủ giấc', w: -1.50, g: 'positive' }, { p: 'quản lý tốt', w: -1.35, g: 'positive' },
-      { p: 'làm chủ thời gian', w: -1.45, g: 'positive' }, { p: 'tự tin', w: -1.55, g: 'positive' },
-      { p: 'thoải mái', w: -1.55, g: 'positive' }, { p: 'vui vẻ', w: -1.45, g: 'positive' },
-      { p: 'hào hứng', w: -1.45, g: 'positive' }, { p: 'bình tĩnh', w: -1.45, g: 'positive' },
-      { p: 'thư giãn', w: -1.40, g: 'positive' }, { p: 'nhẹ nhõm', w: -1.55, g: 'positive' },
-      { p: 'ngủ ngon', w: -1.45, g: 'positive' }, { p: 'hiểu bài', w: -1.30, g: 'positive' },
-      { p: 'tiến bộ', w: -1.35, g: 'positive' }, { p: 'hoàn thành', w: -1.15, g: 'positive' },
-      { p: 'cân bằng', w: -1.40, g: 'positive' }, { p: 'lạc quan', w: -1.40, g: 'positive' },
-      { p: 'phấn khởi', w: -1.35, g: 'positive' }, { p: 'hài lòng', w: -1.30, g: 'positive' },
-      { p: 'sẵn sàng', w: -1.20, g: 'positive' }, { p: 'động lực', w: -1.25, g: 'positive' },
-      { p: 'điểm cao', w: -1.35, g: 'positive' }, { p: 'ổn định', w: -1.25, g: 'positive' },
-      { p: 'tỉnh táo', w: -1.30, g: 'positive' }, { p: 'tự chủ', w: -1.35, g: 'positive' },
-      { p: 'yêu thích', w: -1.15, g: 'positive' }, { p: 'vui', w: -1.00, g: 'positive' },
-      { p: 'ổn', w: -0.90, g: 'positive' }
+      { p: 'làm chủ thời gian', w: -1.45, g: 'positive' }, { p: 'bình an', w: -1.45, g: 'positive' },
+      { p: 'tự tin', w: -1.55, g: 'positive' }, { p: 'thoải mái', w: -1.55, g: 'positive' },
+      { p: 'vui vẻ', w: -1.45, g: 'positive' }, { p: 'hào hứng', w: -1.45, g: 'positive' },
+      { p: 'bình tĩnh', w: -1.45, g: 'positive' }, { p: 'thư giãn', w: -1.40, g: 'positive' },
+      { p: 'nhẹ nhõm', w: -1.55, g: 'positive' }, { p: 'ngủ ngon', w: -1.45, g: 'positive' },
+      { p: 'hiểu bài', w: -1.30, g: 'positive' }, { p: 'tiến bộ', w: -1.35, g: 'positive' },
+      { p: 'hoàn thành', w: -1.15, g: 'positive' }, { p: 'cân bằng', w: -1.40, g: 'positive' },
+      { p: 'lạc quan', w: -1.40, g: 'positive' }, { p: 'phấn khởi', w: -1.35, g: 'positive' },
+      { p: 'hài lòng', w: -1.30, g: 'positive' }, { p: 'sẵn sàng', w: -1.20, g: 'positive' },
+      { p: 'động lực', w: -1.25, g: 'positive' }, { p: 'điểm cao', w: -1.35, g: 'positive' },
+      { p: 'ổn định', w: -1.25, g: 'positive' }, { p: 'tỉnh táo', w: -1.30, g: 'positive' },
+      { p: 'tự chủ', w: -1.35, g: 'positive' }, { p: 'yêu thích', w: -1.15, g: 'positive' },
+      { p: 'vui', w: -1.05, g: 'positive' }, { p: 'ổn', w: -1.05, g: 'positive' }
     ];
 
     function getActiveLex() {
@@ -2138,32 +2287,77 @@
     }
 
     function updateLexCounts() {
-      const total = BASE_LEXICON.length + customLex.length + CRISIS_PHRASES.length;
+      const total = BASE_LEXICON.length + customLex.length + CRISIS_STRICT.length + CRISIS_DEATH_WORDS.length;
       document.getElementById('heroLexNum').textContent = total;
       document.getElementById('lexCountBadge').textContent = `${total} cụm từ`;
     }
 
+    // Tách từ thông minh: nhận diện ngắt mệnh đề theo dấu câu, mở rộng Teencode & rút gọn ký tự kéo dài
     function tokenize(text) {
       const norm = text.normalize('NFC');
-      const re = /[\p{L}\p{N}]+/gu;
+      const re = /([\p{L}\p{N}]+)|([.,;!?\n]+)/gu;
       const tokens = [];
+      let clauseId = 0;
+      let afterBut = false;
       let m;
+
       while ((m = re.exec(norm)) !== null) {
-        tokens.push({
-          raw: m[0],
-          lower: m[0].toLowerCase(),
-          ascii: stripVN(m[0]),
-          start: m.index,
-          end: m.index + m[0].length
-        });
+        if (m[2]) {
+          clauseId++;
+          afterBut = false;
+          continue;
+        }
+        const raw = m[1];
+        const rawAscii = stripVN(raw);
+        const collapsed = collapseRepeats(rawAscii);
+        if (collapsed === 'nhung' || collapsed === 'tuy') {
+          clauseId++;
+          afterBut = true;
+        }
+        const expanded = TEENCODE_MAP[rawAscii] || TEENCODE_MAP[collapsed] || [collapsed];
+        for (const w of expanded) {
+          tokens.push({
+            raw,
+            ascii: w,
+            rawAscii,
+            start: m.index,
+            end: m.index + raw.length,
+            clauseId,
+            afterBut
+          });
+        }
       }
       return { norm, tokens };
+    }
+
+    function findPhraseAt(tokens, used, i, parts) {
+      const len = parts.length;
+      if (i + len > tokens.length) return false;
+      const cid = tokens[i].clauseId;
+      for (let k = 0; k < len; k++) {
+        if (used[i + k]) return false;
+        if (tokens[i + k].clauseId !== cid) return false;
+        if (tokens[i + k].ascii !== parts[k]) return false;
+      }
+      return true;
+    }
+
+    function getSameClauseContext(tokens, startIdx, endIdx) {
+      const cid = tokens[startIdx].clauseId;
+      const preArr = [];
+      for (let k = Math.max(0, startIdx - 3); k < startIdx; k++) {
+        if (tokens[k].clauseId === cid) preArr.push(tokens[k].ascii);
+      }
+      const postArr = [];
+      for (let k = endIdx + 1; k <= Math.min(tokens.length - 1, endIdx + 2); k++) {
+        if (tokens[k].clauseId === cid) postArr.push(tokens[k].ascii);
+      }
+      return { pre: preArr.join(' '), post: postArr.join(' ') };
     }
 
     function inferEdgeNLP(rawText) {
       const t0 = performance.now();
       const { norm, tokens } = tokenize(rawText);
-      const asciis = tokens.map(t => t.ascii);
       const used = new Array(tokens.length).fill(false);
 
       let z = -0.60;
@@ -2171,53 +2365,109 @@
       const matches = [];
       const gScores = { academic: 0, fatigue: 0, anxiety: 0, positive: 0 };
 
-      for (const cp of CRISIS_PHRASES) {
-        const parts = cp.split(' ');
-        const len = parts.length;
-        if (len > tokens.length) continue;
-        for (let i = 0; i <= tokens.length - len; i++) {
-          let busy = false;
-          for (let k = 0; k < len; k++) if (used[i + k]) { busy = true; break; }
-          if (busy) continue;
-          let ok = true;
-          for (let k = 0; k < len; k++) if (asciis[i + k] !== parts[k]) { ok = false; break; }
-          if (!ok) continue;
+      // BƯỚC 0.1: Khóa trước các thành ngữ đời thường chứa "chết" để KHÔNG báo động khẩn cấp giả
+      for (const idiom of BENIGN_DEATH_IDIOMS) {
+        const parts = idiom.p.split(' ');
+        for (let i = 0; i <= tokens.length - parts.length; i++) {
+          if (!findPhraseAt(tokens, used, i, parts)) continue;
+          for (let k = 0; k < parts.length; k++) used[i + k] = true;
+          z += idiom.w;
+          if (idiom.g === 'positive') gScores.positive += Math.abs(idiom.w);
+          else gScores[idiom.g] += Math.max(0, idiom.w);
+          matches.push({
+            phrase: norm.slice(tokens[i].start, tokens[i + parts.length - 1].end),
+            g: idiom.g,
+            w: idiom.w,
+            negBy: '',
+            intBy: '',
+            start: tokens[i].start,
+            end: tokens[i + parts.length - 1].end
+          });
+        }
+      }
 
-          for (let k = 0; k < len; k++) used[i + k] = true;
+      // BƯỚC 0.2: Quét cụm từ Khẩn cấp Tuyệt đối (CRISIS_STRICT)
+      for (const cp of CRISIS_STRICT) {
+        const parts = cp.split(' ');
+        for (let i = 0; i <= tokens.length - parts.length; i++) {
+          if (!findPhraseAt(tokens, used, i, parts)) continue;
+          for (let k = 0; k < parts.length; k++) used[i + k] = true;
+          isCrisis = true;
+          z += 4.6;
+          gScores.anxiety += 4.6;
+          matches.push({
+            phrase: norm.slice(tokens[i].start, tokens[i + parts.length - 1].end),
+            g: 'crisis',
+            w: 4.6,
+            negBy: '',
+            intBy: '',
+            start: tokens[i].start,
+            end: tokens[i + parts.length - 1].end
+          });
+        }
+      }
+
+      // BƯỚC 0.3: Quét mã lóng "44" có kiểm tra ngữ cảnh số liệu toán học
+      for (let i = 0; i < tokens.length; i++) {
+        if (used[i] || tokens[i].rawAscii !== '44') continue;
+        const prevWord = i > 0 ? tokens[i - 1].ascii : '';
+        const nextWord = i + 1 < tokens.length ? tokens[i + 1].ascii : '';
+        const nextChar = norm.slice(tokens[i].end, tokens[i].end + 2);
+        const isMathContext = MATH_44_PREV.has(prevWord) || MATH_44_NEXT.has(nextWord) || nextChar.startsWith('%');
+        if (isMathContext) continue;
+
+        used[i] = true;
+        isCrisis = true;
+        z += 4.6;
+        gScores.anxiety += 4.6;
+        matches.push({
+          phrase: norm.slice(tokens[i].start, tokens[i].end) + ' (mã lóng nguy hiểm)',
+          g: 'crisis',
+          w: 4.6,
+          negBy: '',
+          intBy: '',
+          start: tokens[i].start,
+          end: tokens[i].end
+        });
+      }
+
+      // BƯỚC 0.4: Quét từ/cụm từ "chết" / "chet" / "muốn chết" / "die" (đã loại ngoại lệ vui ở bước 0.1)
+      for (const dw of CRISIS_DEATH_WORDS) {
+        const parts = dw.split(' ');
+        for (let i = 0; i <= tokens.length - parts.length; i++) {
+          if (!findPhraseAt(tokens, used, i, parts)) continue;
+          const { pre } = getSameClauseContext(tokens, i, i + parts.length - 1);
+          // Bỏ qua nếu người dùng khẳng định rõ ràng "không muốn chết" / "chẳng muốn chết"
+          if (/(^|\s)(khong|chang|cha|chua)(\s+muon)?$/.test(pre)) continue;
+
+          for (let k = 0; k < parts.length; k++) used[i + k] = true;
           isCrisis = true;
           z += 4.5;
           gScores.anxiety += 4.5;
           matches.push({
-            phrase: norm.slice(tokens[i].start, tokens[i + len - 1].end),
+            phrase: norm.slice(tokens[i].start, tokens[i + parts.length - 1].end),
             g: 'crisis',
             w: 4.5,
             negBy: '',
             intBy: '',
             start: tokens[i].start,
-            end: tokens[i + len - 1].end
+            end: tokens[i + parts.length - 1].end
           });
         }
       }
 
+      // BƯỚC 1: Quét từ điển học đường mở rộng (1/2/3-gram, cùng mệnh đề, phủ định + tăng cường)
       const lex = getActiveLex();
       for (const item of lex) {
-        const targetAscii = stripVN(item.p).trim().split(/\s+/);
+        const targetAscii = stripVN(item.p).trim().split(/\s+/).map(collapseRepeats);
         const len = targetAscii.length;
         if (!len || len > tokens.length) continue;
 
         for (let i = 0; i <= tokens.length - len; i++) {
-          let busy = false;
-          for (let k = 0; k < len; k++) if (used[i + k]) { busy = true; break; }
-          if (busy) continue;
-
-          let ok = true;
-          for (let k = 0; k < len; k++) if (asciis[i + k] !== targetAscii[k]) { ok = false; break; }
-          if (!ok) continue;
-
+          if (!findPhraseAt(tokens, used, i, targetAscii)) continue;
           for (let k = 0; k < len; k++) used[i + k] = true;
 
-          const pre = asciis.slice(Math.max(0, i - 3), i).join(' ');
-          const post = asciis.slice(i + len, Math.min(tokens.length, i + len + 2)).join(' ');
+          const { pre, post } = getSameClauseContext(tokens, i, i + len - 1);
 
           let negBy = '';
           for (const neg of NEGATIONS_RAW) {
@@ -2231,17 +2481,26 @@
             }
           }
 
-          let w = item.w * mult;
+          // Nhấn mạnh nhẹ vế sau từ đối lập "nhưng" / "tuy nhiên"
+          const butBoost = tokens[i].afterBut ? 1.15 : 1.0;
+          let w = item.w * mult * butBoost;
+
           if (negBy) {
-            const f = ['do', 'da do', 'bot', 'da bot'].includes(negBy) ? -0.65 : -0.90;
-            w = w * f;
+            if (item.g === 'positive') {
+              // Phủ định từ tích cực ("không ổn", "không vui") -> đảo thành căng thẳng dương mạnh hơn
+              w = Math.abs(w) * 1.15;
+            } else {
+              const f = ['do', 'da do', 'bot', 'da bot'].includes(negBy) ? -0.65 : -0.90;
+              w = w * f;
+            }
           }
 
           z += w;
-          if (item.g === 'positive') gScores.positive += Math.abs(w);
-          else {
-            gScores[item.g] += Math.max(0, w);
-            if (w < 0) gScores.positive += Math.abs(w) * 0.7;
+          if (w < 0) {
+            gScores.positive += Math.abs(w);
+          } else {
+            const targetGroup = item.g === 'positive' ? 'anxiety' : item.g;
+            gScores[targetGroup] += w;
           }
 
           matches.push({
@@ -2256,8 +2515,13 @@
         }
       }
 
+      // BƯỚC 2: Cường độ dấu chấm than cảm thán khi đã có dấu hiệu căng thẳng
+      if (!isCrisis && z > 0 && /!{2,}/.test(norm)) {
+        z += 0.25;
+      }
+
       let pct = Math.round((1 / (1 + Math.exp(-z))) * 1000) / 10;
-      if (isCrisis) pct = Math.max(pct, 98.0);
+      if (isCrisis) pct = Math.max(pct, 98.5);
       const ms = Math.max(0.01, performance.now() - t0);
 
       let level = 'stable', label = 'Ổn định';
@@ -2331,7 +2595,9 @@
       for (const m of ord) {
         if (m.start < pos) continue;
         html += esc(text.slice(pos, m.start));
-        const cls = m.g === 'crisis' ? 'xai-crisis' : (m.negBy ? 'xai-neg' : (m.w >= 0 ? 'xai-stress' : 'xai-pos'));
+        const cls = m.g === 'crisis'
+          ? 'xai-crisis'
+          : (m.w >= 0 ? 'xai-stress' : (m.negBy ? 'xai-neg' : 'xai-pos'));
         const s = m.w >= 0 ? '+' : '';
         const label = m.g === 'crisis' ? 'Tầng 0 Khẩn cấp' : `${s}${m.w.toFixed(1)}`;
         html += `<span class="xai-hl ${cls}" title="${esc(m.phrase)}">${esc(text.slice(m.start, m.end))}<sup class="f-mono" style="font-size:0.70em;margin-left:3px;">${label}</sup></span>`;
@@ -2398,11 +2664,15 @@
 
       document.getElementById('xaiChips').innerHTML = r.matches.length
         ? [...r.matches].sort((a, b) => Math.abs(b.w) - Math.abs(a.w)).map(m => {
-            const cls = m.g === 'crisis' ? 'pill-risk' : (m.negBy ? 'pill-jade' : (m.w >= 0 ? 'pill-risk' : 'pill-ok'));
-            const txt = m.g === 'crisis' ? 'Cảnh báo khẩn cấp' : `${m.w >= 0 ? '+' : ''}${m.w.toFixed(2)}`;
+            const cls = m.g === 'crisis'
+              ? 'pill-risk'
+              : (m.w >= 0 ? 'pill-risk' : (m.negBy ? 'pill-jade' : 'pill-ok'));
+            const txt = m.g === 'crisis'
+              ? 'Cảnh báo khẩn cấp'
+              : `${m.w >= 0 ? '+' : ''}${m.w.toFixed(2)}${m.negBy ? (m.w >= 0 ? ' • phủ định tích cực' : ' • đảo phủ định') : ''}`;
             return `<span class="pill ${cls}">${esc(m.phrase)} <span class="f-mono">${txt}</span></span>`;
           }).join('')
-        : `<span class="pill pill-muted">Không gặp cụm từ mạnh — giữ mức nền trung tính</span>`;
+        : `<span class="pill pill-muted">Chưa phát hiện đặc trưng cảm xúc học đường rõ ràng — giữ mức trung tính</span>`;
 
       const maxG = Math.max(2.5, ...Object.values(r.gScores));
       document.getElementById('factorBars').innerHTML = Object.entries(GROUPS).map(([k, meta]) => {
@@ -2798,6 +3068,47 @@
       toast(`Hoàn tất 100 lượt: Trung bình ${avg.toFixed(2)} ms/lượt!`);
     }
 
+    // Bộ 8 Ca Kiểm thử Tự động (Chứng minh độ chính xác An toàn, Teencode & Chống báo nhầm trước Giám khảo)
+    const SAFETY_TEST_CASES = [
+      { name: '1. Mã lóng Gen Z ("44")', text: '44', expect: ['crisis'] },
+      { name: '2. Từ đơn thiếu dấu ("chet")', text: 'chet', expect: ['crisis'] },
+      { name: '3. Câu tuyệt vọng thiếu dấu', text: 'Em mệt quá em muon chết', expect: ['crisis'] },
+      { name: '4. Viết tắt tuyệt vọng', text: 'ko muon song nua', expect: ['crisis'] },
+      { name: '5. Ngoại lệ đời thường (không báo nhầm)', text: 'Bài 44 trang 12 làm vui muốn chết', expect: ['stable'] },
+      { name: '6. Teencode + phủ định tích cực', text: 'Em ko ổn chút nào, k ngủ đc', expect: ['high'] },
+      { name: '7. Ngắt mệnh đề chống phủ định nhầm', text: 'Không. Hôm nay mình rất mệt mỏi và áp lực', expect: ['high'] },
+      { name: '8. Kéo dài chữ + teencode học đường', text: 'mệtttt quááá, học ko vô, tụt mood vl', expect: ['high'] }
+    ];
+
+    function runSafetyTestSuite() {
+      let passed = 0;
+      const cards = SAFETY_TEST_CASES.map(tc => {
+        const res = inferEdgeNLP(tc.text);
+        const ok = tc.expect.includes(res.level);
+        if (ok) passed++;
+        const pillCls = res.level === 'crisis' || res.level === 'high' ? 'pill-risk' : (res.level === 'mild' ? 'pill-warn' : 'pill-ok');
+        return `
+          <div class="well" style="padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong style="font-size:0.84rem;">${esc(tc.name)}</strong>
+              <span class="pill ${ok ? 'pill-ok' : 'pill-risk'} pill-nowrap" style="padding:2px 8px;font-size:0.72rem;">${ok ? 'ĐẠT' : 'LỆCH'}</span>
+            </div>
+            <div style="font-size:0.82rem;color:var(--text-2);">"${esc(tc.text)}"</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">
+              <span class="pill ${pillCls} pill-nowrap" style="padding:2px 8px;font-size:0.73rem;">${res.label} • ${res.pct.toFixed(1)}%</span>
+              <span class="f-mono" style="font-size:0.72rem;color:var(--text-3);">${res.ms.toFixed(2)} ms</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('suiteResultGrid').innerHTML = cards;
+      const badge = document.getElementById('suiteScoreBadge');
+      badge.className = 'pill pill-nowrap f-mono ' + (passed === SAFETY_TEST_CASES.length ? 'pill-ok' : 'pill-warn');
+      badge.textContent = `Đạt ${passed}/${SAFETY_TEST_CASES.length} (${Math.round((passed / SAFETY_TEST_CASES.length) * 100)}%)`;
+      toast(`Kiểm thử An toàn & Ngữ cảnh hoàn tất: Đạt ${passed}/${SAFETY_TEST_CASES.length}!`);
+    }
+
     function addCustomWord(e) {
       e.preventDefault();
       const phrase = document.getElementById('cwPhrase').value.trim().toLowerCase();
@@ -2936,7 +3247,7 @@
     function downloadManifest() {
       const icon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#0284C7"/><path d="M256 96l144 60v108c0 98-62 170-144 202-82-32-144-104-144-202V156l144-60z" fill="none" stroke="#FFFFFF" stroke-width="32" stroke-linejoin="round"/><path d="M196 258l42 42 82-86" fill="none" stroke="#7DD3FC" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>');
       const mf = {
-        name: 'MindGuard Edge AI v10.1',
+        name: 'MindGuard Edge AI v10.2',
         short_name: 'MindGuard AI',
         description: 'Ứng dụng PWA ngoại tuyến nhận diện sớm căng thẳng học đường và quản lý thời gian.',
         start_url: './index.html', scope: './', display: 'standalone',
@@ -2952,7 +3263,7 @@
 
     /* Network-First Service Worker: Có mạng tự lấy bản mới nhất trên GitHub + lưu lại; tắt mạng tự chạy bản đã lưu */
     function downloadSW() {
-      const sw = `const CACHE='mindguard-edge-v101';\nconst ASSETS=['./','./index.html','./manifest.json'];\nself.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting();});\nself.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});\nself.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.status===200){const cl=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cl));}return res;}).catch(()=>caches.match(e.request).then(c=>c||caches.match('./index.html'))));});\n`;
+      const sw = `const CACHE='mindguard-edge-v102';\nconst ASSETS=['./','./index.html','./manifest.json'];\nself.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting();});\nself.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});\nself.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(res=>{if(res&&res.status===200){const cl=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cl));}return res;}).catch(()=>caches.match(e.request).then(c=>c||caches.match('./index.html'))));});\n`;
       downloadFile('sw.js', sw, 'application/javascript;charset=utf-8');
       toast('Đã tải sw.js (bản tự động cập nhật + chạy offline)!');
     }
