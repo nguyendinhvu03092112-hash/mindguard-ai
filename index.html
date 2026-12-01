@@ -12,102 +12,110 @@
   <title>MindGuard Edge AI v10.2 — Apple Vision Liquid Glass</title>
   <style>
     /* =========================================================================
-       1. DESIGN SYSTEM — APPLE VISION LIQUID GLASS (v10.2, 100% ZERO-CDN)
-       - Pure Ice (Sáng) & Liquid Obsidian (Tối) phối Cyan (#06B6D4) + Indigo (#6366F1)
-       - Hệ font gốc thiết bị tối ưu dấu tiếng Việt, không lỗi vỡ dấu khi tắt mạng
+       1. DESIGN SYSTEM — APPLE VISION LIQUID GLASS v10.0 (100% ZERO-CDN)
+       - Pure Ice (Sáng) & Liquid Obsidian (Tối) phối Cyan (#06B6D4) + Sapphire (#0284C7) + Indigo (#4F46E5)
+       - Nền chấm lưới tinh tế + vầng sáng chất lỏng + kính mờ sâu phản quang
     ========================================================================= */
     :root {
-      --bg-base: #EEF3FA;
-      --bg-gradient: radial-gradient(900px circle at 10% 4%, rgba(6, 182, 212, 0.16), transparent 62%),
-                     radial-gradient(840px circle at 92% 10%, rgba(99, 102, 241, 0.14), transparent 60%),
-                     radial-gradient(760px circle at 50% 96%, rgba(14, 165, 233, 0.11), transparent 60%);
-      --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-bg-strong: rgba(255, 255, 255, 0.88);
-      --glass-border: rgba(255, 255, 255, 0.82);
-      --glass-outline: rgba(15, 23, 42, 0.08);
-      --glass-shadow: 0 18px 44px -18px rgba(15, 23, 42, 0.14),
+      --bg-base: #EDF3FB;
+      --bg-dot: rgba(15, 23, 42, 0.055);
+      --orb-1: rgba(6, 182, 212, 0.22);
+      --orb-2: rgba(99, 102, 241, 0.18);
+      --orb-3: rgba(14, 165, 233, 0.16);
+      --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.56) 100%);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-outline: rgba(15, 23, 42, 0.075);
+      --glass-shadow: 0 22px 50px -22px rgba(15, 23, 42, 0.16),
                       0 2px 6px rgba(15, 23, 42, 0.04),
-                      inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
-      --well-bg: rgba(226, 236, 248, 0.56);
-      --well-border: rgba(15, 23, 42, 0.09);
+                      inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+                      inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+      --well-bg: rgba(235, 242, 252, 0.62);
+      --well-border: rgba(15, 23, 42, 0.085);
       --text-1: #0F172A;
       --text-2: #334155;
       --text-3: #64748B;
       --brand: #0284C7;
-      --brand-2: #6366F1;
+      --brand-2: #2563EB;
       --cyan: #06B6D4;
-      --brand-soft: rgba(2, 132, 199, 0.11);
+      --brand-soft: rgba(2, 132, 199, 0.10);
       --ok: #059669;
-      --ok-soft: rgba(5, 150, 105, 0.12);
+      --ok-soft: rgba(5, 150, 105, 0.11);
       --warn: #D97706;
-      --warn-soft: rgba(217, 119, 6, 0.13);
+      --warn-soft: rgba(217, 119, 6, 0.12);
       --risk: #E11D48;
-      --risk-soft: rgba(225, 29, 72, 0.12);
+      --risk-soft: rgba(225, 29, 72, 0.11);
       --jade: #4F46E5;
-      --jade-soft: rgba(79, 70, 229, 0.12);
-      --dock-bg: rgba(255, 255, 255, 0.84);
+      --jade-soft: rgba(79, 70, 229, 0.11);
+      --dock-bg: rgba(255, 255, 255, 0.82);
       --radius-xl: 26px;
-      --radius-lg: 20px;
+      --radius-lg: 18px;
       --radius-md: 14px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html[data-theme="dark"] {
-      --bg-base: #050812;
-      --bg-gradient: radial-gradient(880px circle at 12% 6%, rgba(6, 182, 212, 0.17), transparent 60%),
-                     radial-gradient(820px circle at 88% 12%, rgba(99, 102, 241, 0.18), transparent 60%),
-                     radial-gradient(740px circle at 50% 96%, rgba(2, 132, 199, 0.13), transparent 60%);
-      --glass-bg: rgba(15, 23, 42, 0.68);
-      --glass-bg-strong: rgba(15, 23, 42, 0.88);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-outline: rgba(148, 163, 184, 0.14);
-      --glass-shadow: 0 24px 54px -18px rgba(0, 0, 0, 0.72),
-                      inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --well-bg: rgba(30, 41, 59, 0.62);
-      --well-border: rgba(148, 163, 184, 0.16);
+      --bg-base: #050914;
+      --bg-dot: rgba(148, 163, 184, 0.08);
+      --orb-1: rgba(6, 182, 212, 0.20);
+      --orb-2: rgba(99, 102, 241, 0.22);
+      --orb-3: rgba(14, 165, 233, 0.16);
+      --glass-bg: linear-gradient(155deg, rgba(17, 25, 44, 0.78) 0%, rgba(12, 19, 34, 0.60) 100%);
+      --glass-bg-strong: rgba(15, 23, 42, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --glass-outline: rgba(148, 163, 184, 0.12);
+      --glass-shadow: 0 26px 56px -18px rgba(0, 0, 0, 0.72),
+                      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --well-bg: rgba(30, 41, 59, 0.56);
+      --well-border: rgba(148, 163, 184, 0.15);
       --text-1: #F8FAFC;
       --text-2: #CBD5E1;
       --text-3: #94A3B8;
       --brand: #38BDF8;
-      --brand-2: #818CF8;
+      --brand-2: #60A5FA;
       --cyan: #22D3EE;
       --brand-soft: rgba(56, 189, 248, 0.15);
       --ok: #34D399;
-      --ok-soft: rgba(52, 211, 153, 0.15);
+      --ok-soft: rgba(52, 211, 153, 0.14);
       --warn: #FBBF24;
-      --warn-soft: rgba(251, 191, 36, 0.16);
+      --warn-soft: rgba(251, 191, 36, 0.15);
       --risk: #FB7185;
-      --risk-soft: rgba(251, 113, 133, 0.16);
+      --risk-soft: rgba(251, 113, 133, 0.15);
       --jade: #A5B4FC;
-      --jade-soft: rgba(129, 140, 248, 0.18);
-      --dock-bg: rgba(15, 23, 42, 0.86);
+      --jade-soft: rgba(129, 140, 248, 0.16);
+      --dock-bg: rgba(13, 20, 36, 0.86);
     }
 
     html[data-mood="mild"] {
-      --bg-gradient: radial-gradient(880px circle at 10% 5%, rgba(245, 158, 11, 0.15), transparent 62%),
-                     radial-gradient(820px circle at 90% 10%, rgba(2, 132, 199, 0.13), transparent 60%);
+      --orb-1: rgba(245, 158, 11, 0.18);
+      --orb-2: rgba(14, 165, 233, 0.16);
     }
     html[data-mood="high"],
     html[data-mood="crisis"] {
-      --bg-gradient: radial-gradient(880px circle at 10% 5%, rgba(225, 29, 72, 0.15), transparent 62%),
-                     radial-gradient(820px circle at 90% 10%, rgba(99, 102, 241, 0.14), transparent 60%);
+      --orb-1: rgba(225, 29, 72, 0.18);
+      --orb-2: rgba(99, 102, 241, 0.16);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
-      font-size: 16px;
+      font-size: 15.5px;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
       background-color: var(--bg-base);
-      background-image: var(--bg-gradient);
+      background-image:
+        radial-gradient(var(--bg-dot) 1.1px, transparent 1.1px),
+        radial-gradient(760px circle at 10% 4%, var(--orb-1), transparent 62%),
+        radial-gradient(720px circle at 92% 10%, var(--orb-2), transparent 60%),
+        radial-gradient(680px circle at 50% 96%, var(--orb-3), transparent 60%);
+      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
       background-attachment: fixed;
       color: var(--text-1);
       line-height: 1.58;
@@ -117,8 +125,12 @@
 
     h1, h2, h3, h4, p { margin: 0; }
     button, input, select, textarea { font-family: inherit; color: inherit; }
-    button { cursor: pointer; }
-    .f-display { font-weight: 800; letter-spacing: -0.025em; }
+    button { cursor: pointer; outline: none; }
+    button:focus-visible, a:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.34);
+    }
+    .f-display { font-weight: 700; letter-spacing: -0.028em; }
     .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
     /* =========================================================================
@@ -134,8 +146,8 @@
     .lg {
       position: relative;
       background: var(--glass-bg);
-      backdrop-filter: blur(32px) saturate(200%);
-      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      backdrop-filter: blur(36px) saturate(210%);
+      -webkit-backdrop-filter: blur(36px) saturate(210%);
       border: 1px solid var(--glass-border);
       outline: 1px solid var(--glass-outline);
       border-radius: var(--radius-xl);
@@ -143,14 +155,29 @@
       min-width: 0;
       transition: transform 0.24s var(--ease), border-color 0.24s var(--ease), box-shadow 0.24s var(--ease);
     }
+    .lg::before {
+      content: "";
+      position: absolute;
+      inset: 0 18px auto 18px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    html[data-theme="dark"] .lg::before {
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    }
     .lg.pad { padding: 24px; }
+    .lg-hover:hover { transform: translateY(-2px); }
 
     .well {
       background: var(--well-bg);
       border: 1px solid var(--well-border);
       border-radius: var(--radius-lg);
       min-width: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
+    html[data-theme="dark"] .well { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
 
     /* Sticky Topbar */
     .topbar {
@@ -158,8 +185,8 @@
       top: 0;
       z-index: 45;
       background: var(--glass-bg-strong);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      backdrop-filter: blur(30px) saturate(200%);
+      -webkit-backdrop-filter: blur(30px) saturate(200%);
       border-bottom: 1px solid var(--glass-outline);
     }
 
@@ -168,7 +195,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 0;
+      padding: 10px 0;
     }
 
     .brand {
@@ -182,31 +209,31 @@
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
+      width: 39px;
+      height: 39px;
       border-radius: 13px;
-      background: linear-gradient(135deg, var(--cyan), var(--brand), var(--brand-2));
+      background: linear-gradient(145deg, #22D3EE 0%, #0EA5E9 45%, #2563EB 100%);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.52), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
     }
 
     .brand-title {
       display: flex;
       align-items: center;
       gap: 7px;
-      font-size: 1rem;
-      font-weight: 800;
+      font-size: 0.98rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.2;
       flex-wrap: wrap;
     }
 
     .brand-sub {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text-3);
       display: flex;
       align-items: center;
@@ -232,30 +259,33 @@
       align-items: center;
       gap: 4px;
       padding: 4px;
-      border-radius: 15px;
+      border-radius: 16px;
       background: var(--well-bg);
       border: 1px solid var(--well-border);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
     .pc-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 8px 14px;
-      border-radius: 11px;
+      padding: 8px 15px;
+      border-radius: 12px;
       border: none;
       background: transparent;
       color: var(--text-2);
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 600;
       white-space: nowrap;
       transition: all 0.22s var(--ease);
     }
-    .pc-btn:hover { color: var(--text-1); }
+    .pc-btn:hover { color: var(--text-1); background: rgba(255, 255, 255, 0.45); }
+    html[data-theme="dark"] .pc-btn:hover { background: rgba(255, 255, 255, 0.06); }
     .pc-btn.active {
-      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      background: linear-gradient(180deg, #0EA5E9 0%, #0284C7 55%, #1D4ED8 100%);
       color: #FFFFFF;
-      box-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.55);
+      font-weight: 700;
+      box-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.42);
     }
 
     .top-right {
@@ -274,13 +304,13 @@
       bottom: calc(10px + env(safe-area-inset-bottom));
       z-index: 50;
       padding: 6px;
-      border-radius: 22px;
+      border-radius: 24px;
       background: var(--dock-bg);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
       border: 1px solid var(--glass-border);
       outline: 1px solid var(--glass-outline);
-      box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.8);
       grid-template-columns: repeat(5, 1fr);
       gap: 4px;
     }
@@ -292,18 +322,19 @@
       justify-content: center;
       gap: 3px;
       padding: 7px 2px;
-      border-radius: 16px;
+      border-radius: 17px;
       border: none;
       background: transparent;
       color: var(--text-3);
       font-size: 0.67rem;
-      font-weight: 700;
+      font-weight: 600;
       transition: all 0.22s var(--ease);
     }
     .mob-btn.active {
-      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      background: linear-gradient(180deg, #0EA5E9 0%, #0284C7 55%, #1D4ED8 100%);
       color: #FFFFFF;
-      box-shadow: 0 6px 14px -4px rgba(2, 132, 199, 0.55);
+      font-weight: 700;
+      box-shadow: 0 8px 18px -5px rgba(2, 132, 199, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     /* =========================================================================
@@ -318,7 +349,13 @@
     }
 
     .grad-text {
-      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+      background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 45%, #4F46E5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    html[data-theme="dark"] .grad-text {
+      background: linear-gradient(135deg, #22D3EE 0%, #38BDF8 50%, #818CF8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -333,13 +370,13 @@
       margin-bottom: 22px;
     }
     .sec-title {
-      font-size: clamp(1.5rem, 3vw, 2.05rem);
-      line-height: 1.22;
-      font-weight: 800;
-      letter-spacing: -0.025em;
+      font-size: clamp(1.45rem, 2.8vw, 1.98rem);
+      line-height: 1.24;
+      font-weight: 700;
+      letter-spacing: -0.028em;
     }
     .sec-sub {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--text-2);
       margin-top: 6px;
       max-width: 700px;
@@ -355,8 +392,8 @@
       margin-bottom: 16px;
     }
     .card-head > * { min-width: 0; }
-    .card-title { font-size: 1.05rem; font-weight: 800; line-height: 1.3; word-break: break-word; }
-    .card-sub { font-size: 0.82rem; color: var(--text-3); margin-top: 3px; }
+    .card-title { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.32; word-break: break-word; }
+    .card-sub { font-size: 0.81rem; color: var(--text-3); margin-top: 3px; }
 
     .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
     .c12 { grid-column: span 12; }
@@ -378,8 +415,8 @@
       gap: 6px;
       padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 600;
       line-height: 1.3;
       max-width: 100%;
       white-space: normal;
@@ -393,7 +430,7 @@
     .pill-jade  { background: var(--jade-soft); color: var(--jade); }
     .pill-muted { background: var(--well-bg); color: var(--text-2); border: 1px solid var(--well-border); }
 
-    /* Buttons */
+    /* Glossy Apple Vision Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -401,23 +438,27 @@
       gap: 7px;
       padding: 10px 18px;
       border-radius: 14px;
-      border: 1px solid var(--well-border);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--well-border);
       background: var(--glass-bg-strong);
       color: var(--text-1);
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 600;
       text-decoration: none;
       transition: all 0.2s var(--ease);
-      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.10), inset 0 1.5px 0 rgba(255, 255, 255, 0.8);
     }
-    .btn:hover { transform: translateY(-1px); border-color: var(--brand); }
+    html[data-theme="dark"] .btn { box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+    .btn:hover { transform: translateY(-1px); outline-color: var(--brand); }
     .btn:active { transform: translateY(0); }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      background: linear-gradient(180deg, #0EA5E9 0%, #0284C7 56%, #1D4ED8 100%);
       color: #FFFFFF;
-      border-color: transparent;
-      box-shadow: 0 10px 24px -8px rgba(2, 132, 199, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.25);
+      outline: none;
+      font-weight: 700;
+      box-shadow: 0 12px 26px -8px rgba(2, 132, 199, 0.62), inset 0 1.5px 1px rgba(255, 255, 255, 0.48), inset 0 -1.5px 2px rgba(15, 23, 42, 0.2);
     }
     .btn-primary:hover { filter: brightness(1.06); color: #FFFFFF; }
 
@@ -425,46 +466,73 @@
       background: var(--brand-soft);
       color: var(--brand);
       border-color: transparent;
+      outline: 1px solid rgba(2, 132, 199, 0.14);
       box-shadow: none;
     }
     .btn-danger {
-      background: var(--risk);
+      background: linear-gradient(180deg, #F43F5E 0%, #E11D48 100%);
       color: #FFFFFF;
       border-color: transparent;
-      box-shadow: 0 10px 22px -8px rgba(225, 29, 72, 0.5);
+      outline: none;
+      font-weight: 700;
+      box-shadow: 0 10px 22px -8px rgba(225, 29, 72, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     .btn-danger-soft {
       background: var(--risk-soft);
       color: var(--risk);
       border-color: transparent;
+      outline: none;
       box-shadow: none;
     }
-    .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 11px; }
+    .btn-sm { padding: 7px 13px; font-size: 0.78rem; border-radius: 12px; }
+
+    /* Pillar Icon Badge */
+    .p-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .quick-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--well-border);
+      background: var(--glass-bg-strong);
+      color: var(--text-2);
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: all 0.2s var(--ease);
+    }
+    .quick-chip:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
 
     /* Form Controls */
     .label {
       display: block;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-2);
       margin-bottom: 6px;
     }
     .input, .select, .textarea {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 14px;
+      border-radius: 15px;
       border: 1.5px solid var(--well-border);
       background: var(--glass-bg-strong);
       color: var(--text-1);
-      font-size: 0.94rem;
-      line-height: 1.55;
+      font-size: 0.93rem;
+      line-height: 1.58;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .textarea { min-height: 124px; resize: vertical; }
+    .textarea { min-height: 122px; resize: vertical; }
     .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3.5px var(--brand-soft);
+      border-color: #0EA5E9;
+      box-shadow: 0 0 0 3.5px rgba(14, 165, 233, 0.16);
     }
 
     /* Sample Chips */
@@ -473,17 +541,19 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 12px;
-      border-radius: 13px;
-      border: 1px solid var(--well-border);
+      padding: 9px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--well-border);
       background: var(--glass-bg-strong);
       color: var(--text-2);
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.81rem;
+      font-weight: 600;
       text-align: left;
       transition: all 0.2s var(--ease);
+      box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.06);
     }
-    .sample-chip:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+    .sample-chip:hover { outline-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
     .s-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
     /* XAI Highlight */
@@ -751,22 +821,22 @@
     <div class="wrap">
 
       <!-- =====================================================================
-           VIEW 0: TRANG CHỦ LANDING PAGE LIQUID GLASS
+           VIEW 0: TRANG CHỦ LANDING PAGE APPLE VISION LIQUID GLASS
       ===================================================================== -->
       <section id="vHome" class="view active">
-        <div class="bento" style="align-items:stretch;">
+        <div class="bento" style="align-items:start;">
           <!-- Hero Left -->
-          <div class="c7 lg pad" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+          <div class="c7 lg pad" style="display:flex;flex-direction:column;gap:20px;">
             <div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
                 <span class="pill pill-brand">PWA Ngoại tuyến • 0 Bytes truyền mạng</span>
                 <span class="pill pill-jade f-mono" id="lexCountBadge">259 cụm từ</span>
               </div>
-              <h1 class="f-display" style="font-size:clamp(1.75rem, 3.8vw, 2.65rem);line-height:1.16;">
+              <h1 class="f-display" style="font-size:clamp(1.75rem, 3.5vw, 2.5rem);line-height:1.18;">
                 Hôm nay việc học của bạn <span class="grad-text">cảm thấy thế nào?</span>
               </h1>
-              <p style="font-size:0.98rem;color:var(--text-2);margin-top:14px;max-width:560px;">
-                <strong>MindGuard Edge AI</strong> chạy mô hình xử lý ngôn ngữ tiếng Việt hoàn toàn cục bộ ngay trên điện thoại và máy tính của bạn — hỗ trợ nhận diện sớm căng thẳng, bảo vệ khẩn cấp và tự động điều chỉnh nhịp học Pomodoro.
+              <p style="font-size:0.95rem;color:var(--text-2);margin-top:12px;max-width:560px;">
+                <strong>MindGuard Edge AI</strong> xử lý ngôn ngữ tiếng Việt hoàn toàn cục bộ ngay trên điện thoại và máy tính — nhận diện sớm căng thẳng, bảo vệ khẩn cấp 111 và tự động điều chỉnh nhịp học Pomodoro.
               </p>
             </div>
 
@@ -776,33 +846,38 @@
             </div>
 
             <div class="g3" style="gap:10px;">
-              <div class="well" style="padding:13px 14px;">
-                <div class="f-mono" style="font-size:1.25rem;font-weight:800;color:var(--brand);">0 Bytes</div>
-                <div style="font-size:0.78rem;color:var(--text-3);margin-top:2px;">Dữ liệu rời khỏi máy</div>
+              <div class="well" style="padding:12px 14px;">
+                <div class="f-mono" style="font-size:1.18rem;font-weight:700;color:var(--brand);">0 Bytes</div>
+                <div style="font-size:0.76rem;color:var(--text-3);margin-top:2px;">Dữ liệu rời khỏi máy</div>
               </div>
-              <div class="well" style="padding:13px 14px;">
-                <div class="f-mono" style="font-size:1.25rem;font-weight:800;color:var(--ok);">&lt; 5 ms</div>
-                <div style="font-size:0.78rem;color:var(--text-3);margin-top:2px;">Độ trễ xử lý cục bộ</div>
+              <div class="well" style="padding:12px 14px;">
+                <div class="f-mono" style="font-size:1.18rem;font-weight:700;color:var(--ok);">&lt; 5 ms</div>
+                <div style="font-size:0.76rem;color:var(--text-3);margin-top:2px;">Độ trễ suy luận cục bộ</div>
               </div>
-              <div class="well" style="padding:13px 14px;">
-                <div class="f-mono" style="font-size:1.25rem;font-weight:800;color:var(--jade);" id="heroLexNum">259</div>
-                <div style="font-size:0.78rem;color:var(--text-3);margin-top:2px;">Cụm từ &amp; Lá chắn 111</div>
+              <div class="well" style="padding:12px 14px;">
+                <div class="f-mono" style="font-size:1.18rem;font-weight:700;color:var(--jade);" id="heroLexNum">259</div>
+                <div style="font-size:0.76rem;color:var(--text-3);margin-top:2px;">Cụm từ &amp; Lá chắn 111</div>
               </div>
             </div>
           </div>
 
-          <!-- Hero Right: Live Quick Try Box -->
-          <div class="c5 lg pad" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
-            <div>
-              <div class="card-head" style="margin-bottom:10px;">
-                <div>
-                  <h2 class="card-title">Trải nghiệm Nhanh Edge AI</h2>
-                  <p class="card-sub">Thử gõ tiếng Việt có dấu, thiếu dấu hoặc teencode</p>
-                </div>
-                <span class="pill pill-ok pill-nowrap">Chạy thật</span>
+          <!-- Hero Right: Compact Live Quick Try Studio (Zero Empty Space) -->
+          <div class="c5 lg pad" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card-head" style="margin-bottom:0;">
+              <div>
+                <h2 class="card-title">Trải nghiệm Nhanh Edge AI</h2>
+                <p class="card-sub">Thử gõ tiếng Việt có dấu, thiếu dấu hoặc teencode</p>
               </div>
-              <textarea id="quickInput" class="textarea" style="min-height:112px;" placeholder="Ví dụ: Tuần này có vài bài kiểm tra nên mình hơi lo lắng một chút..."></textarea>
+              <span class="pill pill-ok pill-nowrap">Chạy thật</span>
             </div>
+
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="quick-chip" onclick="fillQuick('Tuần này có vài bài kiểm tra nên mình hơi lo lắng một chút.')">Lo kiểm tra</button>
+              <button type="button" class="quick-chip" onclick="fillQuick('buồn quá buồn buồn buồn quá đ')">Lặp từ buồn</button>
+              <button type="button" class="quick-chip" onclick="fillQuick('toi buồn quá tôi đang dỡn thật ra k buồn')">Nói dỡn</button>
+            </div>
+
+            <textarea id="quickInput" class="textarea" style="min-height:118px;" placeholder="Nhập nhanh cảm nhận hôm nay của bạn để xem AI phân tích tức thì..."></textarea>
 
             <div style="display:flex;flex-direction:column;gap:8px;">
               <button type="button" class="btn btn-primary" style="width:100%;" onclick="runQuickAnalyze()">Phân tích &amp; Xem Giải thích XAI &rarr;</button>
@@ -810,27 +885,63 @@
             </div>
           </div>
 
-          <!-- 4 Technology Pillars -->
+          <!-- 4 Technology Pillars with Crisp Icons -->
           <div class="c12 g4">
-            <div class="lg pad" style="cursor:pointer;" onclick="goView('vFeel')">
-              <span class="pill pill-brand" style="margin-bottom:10px;">01 • Defense NLP</span>
-              <h3 class="card-title" style="margin-bottom:6px;">Hiểu Ngữ cảnh &amp; XAI</h3>
-              <p style="font-size:0.84rem;color:var(--text-2);">Hỗ trợ tiếng Việt có dấu, thiếu dấu, teencode, phủ định cùng mệnh đề, lặp từ linh hoạt và tô màu giải thích minh bạch.</p>
+            <div class="lg lg-hover pad" style="cursor:pointer;" onclick="goView('vFeel')">
+              <div class="p-ico" style="background:var(--brand-soft);color:var(--brand);">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c4.4 0 8 3.2 8 7.3 0 3.1-2 5.7-5 6.9V20H9v-2.8c-3-1.2-5-3.8-5-6.9C4 6.2 7.6 3 12 3z"/></svg>
+              </div>
+              <h3 class="card-title" style="margin-bottom:6px;">Defense NLP &amp; XAI</h3>
+              <p style="font-size:0.83rem;color:var(--text-2);">Hiểu tiếng Việt có dấu, thiếu dấu, teencode, phủ định cùng mệnh đề, lặp từ linh hoạt và tô màu giải thích minh bạch.</p>
             </div>
-            <div class="lg pad" style="cursor:pointer;" onclick="goView('vPlan')">
-              <span class="pill pill-ok" style="margin-bottom:10px;">02 • Adaptive Study</span>
+            <div class="lg lg-hover pad" style="cursor:pointer;" onclick="goView('vPlan')">
+              <div class="p-ico" style="background:var(--ok-soft);color:var(--ok);">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+              </div>
               <h3 class="card-title" style="margin-bottom:6px;">Pomodoro Thích ứng</h3>
-              <p style="font-size:0.84rem;color:var(--text-2);">Tự động chuyển nhịp 45/10, 25/5 hoặc 15/5 phút theo điểm căng thẳng và xếp ưu tiên bài tập Weighted Priority.</p>
+              <p style="font-size:0.83rem;color:var(--text-2);">Tự động chuyển nhịp 45/10, 25/5 hoặc 15/5 phút theo điểm căng thẳng và xếp ưu tiên bài tập Weighted Priority.</p>
             </div>
-            <div class="lg pad" style="cursor:pointer;" onclick="goView('vCalm')">
-              <span class="pill pill-jade" style="margin-bottom:10px;">03 • Bio-Calm</span>
+            <div class="lg lg-hover pad" style="cursor:pointer;" onclick="goView('vCalm')">
+              <div class="p-ico" style="background:var(--jade-soft);color:var(--jade);">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.5S3 15.5 3 8.8C3 6.1 5.1 4 7.7 4c1.9 0 3.5 1.1 4.3 2.7C12.8 5.1 14.4 4 16.3 4 18.9 4 21 6.1 21 8.8c0 6.7-9 11.7-9 11.7z"/></svg>
+              </div>
               <h3 class="card-title" style="margin-bottom:6px;">Thở 4-7-8 &amp; Lá chắn 111</h3>
-              <p style="font-size:0.84rem;color:var(--text-2);">Quả cầu thở 4-7-8 có âm thanh Web Audio nội bộ, bài tập 5-4-3-2-1 và cảnh báo khẩn cấp gắn nút gọi miễn phí 111.</p>
+              <p style="font-size:0.83rem;color:var(--text-2);">Quả cầu thở 4-7-8 phát âm Web Audio nội bộ, bài tập 5-4-3-2-1 và cảnh báo khẩn cấp gắn nút gọi miễn phí 111.</p>
             </div>
-            <div class="lg pad" style="cursor:pointer;" onclick="goView('vLab')">
-              <span class="pill pill-warn" style="margin-bottom:10px;">04 • Liêm chính KHKT</span>
-              <h3 class="card-title" style="margin-bottom:6px;">Zero Số liệu Ảo</h3>
-              <p style="font-size:0.84rem;color:var(--text-2);">Đo tốc độ CPU thật, tự thêm từ điển lớp 9, chấm dữ liệu Google Form thật tính Ma trận 3×3 và xuất gói PWA ngoại tuyến.</p>
+            <div class="lg lg-hover pad" style="cursor:pointer;" onclick="goView('vLab')">
+              <div class="p-ico" style="background:var(--warn-soft);color:var(--warn);">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-6"/></svg>
+              </div>
+              <h3 class="card-title" style="margin-bottom:6px;">Phòng Lab Zero Số Ảo</h3>
+              <p style="font-size:0.83rem;color:var(--text-2);">Đo tốc độ CPU thật, tự thêm từ điển lớp 9, chấm dữ liệu Google Form thật tính Ma trận 3×3 và xuất gói PWA ngoại tuyến.</p>
+            </div>
+          </div>
+
+          <!-- 3-Step Offline Architecture Strip -->
+          <div class="c12 lg pad">
+            <div class="card-head" style="margin-bottom:14px;">
+              <div>
+                <h2 class="card-title">Kiến trúc Xử lý Ngoại tuyến 3 Bước (Client-Side Edge AI)</h2>
+                <p class="card-sub">Hoạt động độc lập trên trình duyệt sau khi cài PWA — tắt Wi-Fi / bật Chế độ máy bay vẫn chạy 100%</p>
+              </div>
+              <span class="pill pill-brand pill-nowrap">Zero-Server Privacy</span>
+            </div>
+            <div class="g3">
+              <div class="well" style="padding:14px 16px;">
+                <span class="pill pill-brand f-mono" style="margin-bottom:8px;">BƯỚC 1 • NHẬP &amp; CHUẨN HÓA</span>
+                <div style="font-weight:700;font-size:0.9rem;margin-bottom:4px;">Tiếng Việt 2 tầng + Teencode</div>
+                <p style="font-size:0.8rem;color:var(--text-2);">Tách mệnh đề theo dấu câu, nhận diện có dấu &amp; thiếu dấu, lọc ngoại lệ đời thường và lá chắn an toàn Tầng 0.</p>
+              </div>
+              <div class="well" style="padding:14px 16px;">
+                <span class="pill pill-jade f-mono" style="margin-bottom:8px;">BƯỚC 2 • SUY LUẬN SIGMOID</span>
+                <div style="font-weight:700;font-size:0.9rem;margin-bottom:4px;">Xác suất 0–100% &amp; Giải thích XAI</div>
+                <p style="font-size:0.8rem;color:var(--text-2);">Tính tổng trọng số phủ định/tăng cường và chuẩn hóa bằng hàm Sigmoid ngay trên CPU máy khách (&lt; 5 ms).</p>
+              </div>
+              <div class="well" style="padding:14px 16px;">
+                <span class="pill pill-ok f-mono" style="margin-bottom:8px;">BƯỚC 3 • THÍCH ỨNG HÀNH VI</span>
+                <div style="font-weight:700;font-size:0.9rem;margin-bottom:4px;">Pomodoro &amp; Điều hòa 4-7-8</div>
+                <p style="font-size:0.8rem;color:var(--text-2);">Tự động rút ngắn phiên học, xếp lại ưu tiên bài tập và lưu xu hướng cá nhân an toàn trong <span class="f-mono">localStorage</span>.</p>
+              </div>
             </div>
           </div>
 
@@ -954,11 +1065,14 @@
               </div>
 
               <div style="display:flex;justify-content:center;padding:8px 0 4px;">
-                <svg viewBox="0 0 240 140" style="width:246px;max-width:100%;height:auto;overflow:visible;">
+                <svg viewBox="0 0 240 144" style="width:248px;max-width:100%;height:auto;overflow:visible;">
                   <path d="M 26 118 A 94 94 0 0 1 214 118" fill="none" stroke="var(--well-bg)" stroke-width="17" stroke-linecap="round"/>
                   <path id="gaugeArc" d="M 26 118 A 94 94 0 0 1 214 118" fill="none" stroke="var(--ok)" stroke-width="17" stroke-linecap="round" stroke-dasharray="295.31" stroke-dashoffset="220" class="ring-anim"/>
-                  <text id="gaugePct" x="120" y="92" text-anchor="middle" font-size="34" font-weight="800" fill="var(--text-1)" class="f-mono">24.0%</text>
-                  <text id="gaugeSub" x="120" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-3)" class="f-mono">z = -1.15 • 0.00 ms</text>
+                  <text x="120" y="12" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)" class="f-mono">50%</text>
+                  <text x="26" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--brand)" class="f-mono">0%</text>
+                  <text x="214" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--risk)" class="f-mono">100%</text>
+                  <text id="gaugePct" x="120" y="90" text-anchor="middle" font-size="34" font-weight="800" fill="var(--text-1)" class="f-mono">24.0%</text>
+                  <text id="gaugeSub" x="120" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-3)" class="f-mono">z = -1.15 • 0.00 ms</text>
                 </svg>
               </div>
 
@@ -2184,10 +2298,10 @@ self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWi
       analyzeJournal(true, true);
     }
 
-    function useSample(k) {
-      jInput.value = SAMPLES[k];
-      jInput.dispatchEvent(new Event('input'));
-      analyzeJournal(true, false);
+    function fillQuick(txt) {
+      const el = document.getElementById('quickInput');
+      el.value = txt;
+      el.focus();
     }
 
     function clearJournal() {
@@ -2329,16 +2443,18 @@ self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWi
         </div>`).join('');
 
       const ptsData = [...hist].slice(0, 8).reverse();
-      const W = 360, H = 108, pad = 22;
-      const xOf = i => ptsData.length === 1 ? W / 2 : pad + (i / (ptsData.length - 1)) * (W - 2 * pad);
+      const W = 360, H = 112, padL = 34, padR = 16;
+      const xOf = i => ptsData.length === 1 ? (padL + W - padR) / 2 : padL + (i / (ptsData.length - 1)) * (W - padL - padR);
       const yOf = v => H - 16 - (v / 100) * (H - 30);
       const poly = ptsData.map((d, i) => `${xOf(i).toFixed(1)},${yOf(d.pct).toFixed(1)}`).join(' ');
       tr.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;">
-          <line x1="${pad}" y1="${yOf(70)}" x2="${W - pad}" y2="${yOf(70)}" stroke="var(--risk)" stroke-opacity="0.35" stroke-dasharray="3 3"/>
-          <line x1="${pad}" y1="${yOf(40)}" x2="${W - pad}" y2="${yOf(40)}" stroke="var(--warn)" stroke-opacity="0.4" stroke-dasharray="3 3"/>
-          ${ptsData.length > 1 ? `<polyline fill="none" stroke="var(--brand)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>` : ''}
-          ${ptsData.map((d, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(d.pct).toFixed(1)}" r="4.5" fill="var(--brand)" stroke="var(--glass-bg-strong)" stroke-width="2"/>`).join('')}
+          <line x1="${padL}" y1="${yOf(70)}" x2="${W - padR}" y2="${yOf(70)}" stroke="var(--risk)" stroke-opacity="0.38" stroke-dasharray="3 3"/>
+          <text x="${padL - 5}" y="${yOf(70) + 3}" text-anchor="end" font-size="8.5" font-weight="700" fill="var(--risk)" class="f-mono">70%</text>
+          <line x1="${padL}" y1="${yOf(40)}" x2="${W - padR}" y2="${yOf(40)}" stroke="var(--warn)" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+          <text x="${padL - 5}" y="${yOf(40) + 3}" text-anchor="end" font-size="8.5" font-weight="700" fill="var(--warn)" class="f-mono">40%</text>
+          ${ptsData.length > 1 ? `<polyline fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>` : ''}
+          ${ptsData.map((d, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(d.pct).toFixed(1)}" r="4.5" fill="${d.pct >= 70 ? 'var(--risk)' : (d.pct >= 40 ? 'var(--warn)' : 'var(--brand)')}" stroke="var(--glass-bg-strong)" stroke-width="2"/>`).join('')}
         </svg>`;
     }
 
